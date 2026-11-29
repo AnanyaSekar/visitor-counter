@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+models/
+out/
+
+# Sample videos and downloaded data
+data/
+
+# Evaluation results
+baseline_results/
+stage2a_results/
+stage2b_results/
+stage2c_results/
+stage2d1_results/
+
+# Python and test cache
+.pytest_cache/
+.DS_Store
