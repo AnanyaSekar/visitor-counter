@@ -135,3 +135,19 @@ vcount/store.py         database, events.jsonl, events.log and crops
 
 - `w600k_mbf.onnx` (InsightFace `buffalo_s`): InsightFace's pretrained models are available for **non-commercial research purposes only**. See https://github.com/deepinsight/insightface#license.
 - `yolov8n-face.onnx`: YOLOv8-face by derronqi (https://github.com/derronqi/yolov8-face), GPL-3.0, built on Ultralytics YOLOv8 (AGPL-3.0). The ONNX export comes from https://github.com/hpc203/yolov8-face-landmarks-opencv-dnn.
+
+## Sample output
+
+The `sample_output/` directory contains a sample run generated using `video_sample1.mp4`.
+
+- `events.log`: Processing and visitor event logs.
+- `events.jsonl`: Entry and exit events in JSON Lines format.
+- `metrics.json`: Performance metrics.
+- `scorecard.json`: Evaluation summary.
+- `visitors.db`: Sanitized SQLite database containing visitor and event records, without biometric embeddings.
+- `logs/entries/`: Anonymized entry crop images.
+- `logs/exits/`: Anonymized exit crop images.
+
+The sample contains 6 registered visitors, 6 entry events, and 6 exit events. Face crops are heavily pixelated for privacy.
+
+This project is a part of a hackathon run by https://katomaran.com
