@@ -17,3 +17,4 @@ stage2d1_results/
 # Python and test cache
 .pytest_cache/
 .DS_Store
+stage2d2_results/

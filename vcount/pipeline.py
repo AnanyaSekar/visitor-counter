@@ -54,11 +54,12 @@ class Pipeline:
         if (self.frame_idx - 1) % self.skip:
             return  # detection runs on every `detection_frame_skip`-th frame
 
-        dets = self.detector.detect(frame)
+        prepared = self.detector.prepare(frame)
+        dets = self.detector.detect_prepared(prepared)
         if not dets:
-            # Nothing found: try the mirror image as well. The detector misses more faces turned to
-            # one side than to the other, and mirroring swaps the sides.
-            dets = unmirror(self.detector.detect(np.ascontiguousarray(frame[:, ::-1])), frame.shape[1])
+            mirrored_dets = self.detector.detect_mirrored_prepared(prepared)
+            effective_width = prepared[4] / prepared[1]
+            dets = unmirror(mirrored_dets, effective_width)
         dets = [d for d in dets if d.size >= self.min_face_px]
         matched, new, removed = self.tracker.update(dets, t)
         for tr in new:
